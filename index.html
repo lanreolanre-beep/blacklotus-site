@@ -16,7 +16,7 @@
 <meta property="og:description" content="Black Lotus Digital creates digital platforms for mobility, learning, travel and music.">
 <meta property="og:url" content="https://www.blacklotusrw.digital/">
 <meta property="og:image" content="https://www.blacklotusrw.digital/logo.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Black Lotus Digital", "legalName": "Black Lotus Digital Ltd.", "url": "https://www.blacklotusrw.digital/", "logo": "https://www.blacklotusrw.digital/logo.png", "email": "info@blacklotusrw.digital", "telephone": "+250789361000", "brand": [{"@type": "Brand", "name": "eWheelShare", "url": "https://ewheelshare.com"}, {"@type": "Brand", "name": "WelPrep", "url": "https://welprep.com"}, {"@type": "Brand", "name": "Living in Zanzibar", "url": "https://livinginzanzibar.com"}, {"@type": "Brand", "name": "Afrojam", "url": "https://afrojam.live"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Black Lotus Digital", "legalName": "Black Lotus Digital Ltd.", "url": "https://www.blacklotusrw.digital/", "logo": "https://www.blacklotusrw.digital/logo.png", "email": "info@blacklotusrw.digital", "telephone": "+250789361000", "brand": [{"@type": "Brand", "name": "eWheelShare", "url": "https://ewheelshare.com"}, {"@type": "Brand", "name": "WelPrep", "url": "https://welprep.com"}, {"@type": "Brand", "name": "Living in Zanzibar", "url": "https://livinginzanzibar.com"}, {"@type": "Brand", "name": "Afrojam", "url": "https://afrojam.live"}, {"@type": "Brand", "name": "Ubuntu Beats", "url": "https://www.ubuntubeats.com"}]}</script>
 <title>Black Lotus Digital</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Black Lotus Digital creates digital platforms for mobility, learning, travel and music.">
@@ -85,6 +85,13 @@ section{border-top:1px solid var(--line)}
 .logo-welprep{background:#ffffff}
 .logo-zanzibar{background:#0d1f1e}
 .logo-afrojam{background:#0a0a0a}
+.logo-ubuntubeats{background:var(--bg)}
+/* fifth card spans the full row on wide screens, logo beside the text */
+@media (min-width:681px){
+  .venture-wide{grid-column:1 / -1;flex-direction:row}
+  .venture-wide .logo{flex:0 0 50%;border-bottom:0;border-right:1px solid var(--line)}
+  .venture-wide .v-body{align-self:center}
+}
 .v-body{padding:24px 28px 28px}
 .v-body{min-width:0}
 .v-body h3{font-size:1.5rem;font-weight:700;letter-spacing:-.015em}
@@ -144,7 +151,7 @@ footer .wrap span:last-child{font-family:var(--mono);font-size:.78rem}
       <div class="sec-head">
         <div>
           <div class="eyebrow">Our brands</div>
-          <h2>Four platforms, one studio.</h2>
+          <h2>Five platforms, one studio.</h2>
         </div>
         <p>Each brand is built and operated by Black Lotus Digital. Select a logo to visit the site.</p>
       </div>
@@ -183,6 +190,14 @@ footer .wrap span:last-child{font-family:var(--mono);font-size:.78rem}
             <h3>Afrojam</h3>
             <p>One continent, one sound, one stage. A live home for African music, its artists and their fans.</p>
             <span class="v-link">afrojam.live</span>
+          </div>
+        </a>
+        <a class="venture venture-wide" href="https://www.ubuntubeats.com" target="_blank" rel="noopener">
+          <div class="logo logo-ubuntubeats"><img src="logos/ubuntubeats.png" alt="Ubuntu Beats logo" loading="lazy"></div>
+          <div class="v-body">
+            <h3>Ubuntu Beats</h3>
+            <p>One rhythm, many voices. Musicians across Southern Africa make music together in live jam sessions, share projects and sell beats.</p>
+            <span class="v-link">ubuntubeats.com</span>
           </div>
         </a>
       </div>
