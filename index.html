@@ -18,6 +18,7 @@
 <meta property="og:image" content="https://www.blacklotusrw.digital/logo.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Black Lotus Digital", "legalName": "Black Lotus Digital Ltd.", "url": "https://www.blacklotusrw.digital/", "logo": "https://www.blacklotusrw.digital/logo.png", "email": "info@blacklotusrw.digital", "telephone": "+250789361000", "brand": [{"@type": "Brand", "name": "eWheelShare", "url": "https://ewheelshare.com"}, {"@type": "Brand", "name": "WelPrep", "url": "https://welprep.com"}, {"@type": "Brand", "name": "Living in Zanzibar", "url": "https://livinginzanzibar.com"}, {"@type": "Brand", "name": "Afrojam", "url": "https://afrojam.live"}, {"@type": "Brand", "name": "Ubuntu Beats", "url": "https://www.ubuntubeats.com"}]}</script>
 <title>Black Lotus Digital</title>
+<script>/* Yuletide look: on from 1 Dec to 6 Jan, off by itself afterwards */(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if((m===11)||(m===0&&day<=6))document.documentElement.classList.add('yule')})();</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Black Lotus Digital creates digital platforms for mobility, learning, travel and music.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +54,41 @@ nav{display:flex;gap:22px;font-size:.92rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 @media (max-width:560px){nav{display:none}}
+
+/* ---------- Yuletide (only while html.yule is set) ---------- */
+:root{--pine:#2f7a55;--cranberry:#c4414b;--candle:#ffe4a8}
+html:not(.yule) .yule-only{display:none!important}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.yule header,.yule main,.yule footer{position:relative;z-index:1}
+/* string of lights under the header */
+.yule header{position:relative}
+.yule header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;
+  background:
+   radial-gradient(circle,var(--candle) 0 2.4px,rgba(255,228,168,.35) 3.5px,transparent 7px) 0 50%/88px 14px repeat-x,
+   radial-gradient(circle,var(--cranberry) 0 2.4px,rgba(196,65,75,.35) 3.5px,transparent 7px) 22px 50%/88px 14px repeat-x,
+   radial-gradient(circle,var(--gold) 0 2.4px,rgba(217,168,69,.4) 3.5px,transparent 7px) 44px 50%/88px 14px repeat-x,
+   radial-gradient(circle,var(--pine) 0 2.4px,rgba(47,122,85,.4) 3.5px,transparent 7px) 66px 50%/88px 14px repeat-x;
+  animation:lights 2.4s steps(1) infinite}
+@keyframes lights{0%{opacity:1}50%{opacity:.55}}
+/* greeting above the headline */
+.greet{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--candle);
+  padding:7px 14px 7px 10px;border:1px solid rgba(217,168,69,.35);border-radius:999px;background:rgba(217,168,69,.07)}
+.greet svg{width:16px;height:16px;flex:none}
+.greet svg path{fill:var(--gold)}
+/* the lotus's gold top becomes the star */
+.yule .hero-art{position:relative}
+.yule .hero-art::before{content:"";position:absolute;left:50%;top:6.5%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,228,168,.55) 0,rgba(217,168,69,.18) 35%,transparent 68%);animation:halo 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes halo{0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+.yule #heroLotus .px-gold{fill:var(--candle)}
+/* a few tiles' edges glow like fairy lights (the lotus itself stays black) */
+.yule #heroLotus .lit{stroke:var(--gold);stroke-width:.9;animation:pop .5s ease forwards,twinkle 2.8s ease-in-out infinite}
+.yule #heroLotus .lit.c{stroke:var(--cranberry)}
+.yule #heroLotus .lit.p{stroke:var(--pine)}
+@keyframes twinkle{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}
+.yule .hero{background:radial-gradient(ellipse 60% 80% at 80% 30%,rgba(217,168,69,.08),transparent 70%)}
+.yule-note{color:var(--candle)}
+@media (prefers-reduced-motion: reduce){.yule header::after,.yule .hero-art::before,.yule #heroLotus .lit{animation:pop .5s ease forwards}#snow{display:none}}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-block:72px 64px}
@@ -137,6 +173,7 @@ footer .wrap span:last-child{font-family:var(--mono);font-size:.78rem}
   <div class="hero">
     <div class="wrap">
       <div>
+        <div class="greet yule-only"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z"/></svg>Season&rsquo;s greetings</div>
         <h1>We create <em>digital platforms.</em></h1>
         <p>Black Lotus Digital designs, launches and runs platforms for mobility, learning, travel and music, built for people across Africa and the Middle East.</p>
       </div>
@@ -221,9 +258,11 @@ footer .wrap span:last-child{font-family:var(--mono);font-size:.78rem}
   </section>
 </main>
 
+<canvas id="snow" class="yule-only" aria-hidden="true"></canvas>
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Black Lotus Digital Ltd. All rights reserved.</span>
+    <span class="yule-only yule-note">Wishing you a joyful season and a bright new year.</span>
     <span>blacklotusrw.digital</span>
   </div>
 </footer>
@@ -231,6 +270,24 @@ footer .wrap span:last-child{font-family:var(--mono);font-size:.78rem}
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.querySelectorAll('#heroLotus .px').forEach(function(el,i){el.style.animationDelay=(i*45)+'ms'});
+if (document.documentElement.classList.contains('yule')) (function(){
+  // fairy lights on a handful of tiles, staggered
+  var tiles=document.querySelectorAll('#heroLotus .px:not(.px-gold)'), pick=[2,5,9,12,15,19,22,25,29], kinds=['','c','p'];
+  pick.forEach(function(n,i){var t=tiles[n]; if(!t) return; t.classList.add('lit'); if(kinds[i%3]) t.classList.add(kinds[i%3]); t.style.animationDelay=(t.style.animationDelay||'0ms')+', '+(i*0.37).toFixed(2)+'s';});
+  // snowfall
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.getElementById('snow'), x=c.getContext('2d'), flakes=[], W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2), running=true;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var want=Math.round(Math.min(90,W*H/16000)); while(flakes.length<want) flakes.push(make(true)); flakes.length=want;}
+  function make(any){return {x:Math.random()*W,y:any?Math.random()*H:-8,r:.8+Math.random()*2.2,s:.25+Math.random()*.7,d:Math.random()*6.28,g:Math.random()<.35};}
+  function tick(){ if(!running) return; x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i]; f.y+=f.s; f.d+=.012; f.x+=Math.sin(f.d)*.35;
+      if(f.y>H+8){flakes[i]=make(false);continue}
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fillStyle=f.g?'rgba(232,190,100,.75)':'rgba(255,248,235,.7)'; x.fill();}
+    requestAnimationFrame(tick);}
+  addEventListener('resize',size); document.addEventListener('visibilitychange',function(){running=!document.hidden; if(running) requestAnimationFrame(tick);});
+  size(); requestAnimationFrame(tick);
+})();
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var t=b.getAttribute('data-copy');
